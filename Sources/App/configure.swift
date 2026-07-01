@@ -15,6 +15,9 @@ public func configure(_ app: Application) async throws {
     let jwtSecret = Environment.get("JWT_SECRET") ?? "YOUR_JWT_SECRET"
     app.jwt.signers.use(.hs256(key: jwtSecret))
     
+    // Register global middleware
+    app.middleware.use(RateLimiterMiddleware())
+    
     // Register routes
     try routes(app)
 }
